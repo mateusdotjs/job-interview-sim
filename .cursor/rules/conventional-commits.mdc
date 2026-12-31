@@ -1,0 +1,48 @@
+---
+description: Use Conventional Commits when the user asks to commit
+alwaysApply: true
+---
+
+# Conventional Commits
+
+Commit only when the user explicitly asks. Then use [Conventional Commits](https://www.conventionalcommits.org/).
+
+## Format
+
+```text
+<type>(<optional scope>): <short summary>
+
+<optional body>
+```
+
+- Summary: imperative mood, lowercase, no trailing period, ~72 characters max.
+- Focus on why the change exists, not a file list.
+- One logical change per commit. Split unrelated work.
+
+## Types
+
+| Type | Use for |
+|---|---|
+| `feat` | New user-facing behavior |
+| `fix` | Bug fix |
+| `docs` | Documentation only |
+| `style` | Formatting, no logic change |
+| `refactor` | Code change that is neither feat nor fix |
+| `perf` | Performance improvement |
+| `test` | Tests only |
+| `chore` | Tooling, config, rules, chores |
+| `ci` | CI configuration |
+| `build` | Build system or dependencies |
+
+```text
+# ❌ BAD
+updated stuff
+Add runtime rule.
+
+# ✅ GOOD
+chore: require permission before starting the app or Docker
+feat(auth): add session login for candidates
+fix(interview): keep timer state after refresh
+```
+
+Breaking changes: `feat!:` or a `BREAKING CHANGE:` footer.
