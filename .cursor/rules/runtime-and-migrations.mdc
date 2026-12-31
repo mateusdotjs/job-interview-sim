@@ -1,0 +1,32 @@
+---
+description: Do not start the app, Docker, or run/change migrations without explicit permission
+alwaysApply: true
+---
+
+# Runtime and migrations
+
+Do not run commands that start, restart, or stop the application, containers, or database unless the user explicitly asks in the current request.
+
+Do not create, edit, delete, regenerate, or apply migrations. Never.
+
+## Ask first
+
+Wait for a clear request such as "run `npm run dev`" or "start Docker" before any of these:
+
+- App: `npm run dev`, `npm start`, `npm run start`, `react-router dev`, `react-router-serve`, `vite`, `vite preview`
+- Containers: `docker compose up`, `docker-compose up`, `docker start`, `docker run`, `docker compose down`, `docker stop`
+- Database process: starting or stopping PostgreSQL, `pg_ctl`, or equivalent
+
+If verification needs a running server and none is already up, stop and ask. Do not start it yourself.
+
+## Never
+
+- Edit files under `drizzle/`, `migrations/`, or any generated SQL migration
+- Run `drizzle-kit generate`, `drizzle-kit migrate`, `drizzle-kit push`, `drizzle-kit drop`, or equivalent migrate/push/seed commands
+- Add migration scripts to `package.json` and then execute them
+
+Schema or model changes stay in application code until the user explicitly asks for a migration.
+
+## Allowed without asking
+
+Read-only checks that do not start processes or change schema: `docker ps`, `docker compose ps`, inspecting logs of an already running container, `npm run typecheck`, `npm run build`.
