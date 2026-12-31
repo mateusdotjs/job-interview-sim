@@ -1,0 +1,32 @@
+---
+description: Server and client code boundary
+globs: app/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Server and client
+
+The app renders on the server. Database, filesystem, secrets, and server SDK code must not enter the client bundle.
+
+## Rules
+
+- Server-only modules: `.server.ts` / `.server.tsx` suffix, or a `.server/` folder.
+- `loader` and `action` may import services and the database.
+- Route components receive serializable data via `loaderData` / `actionData`.
+- Secret environment variables: `process.env` in server code. On the client, only `import.meta.env` with a public prefix, if one exists.
+
+```ts
+// ❌ BAD: component imports the database
+import { db } from "~/db/client.server";
+
+export default function Jobs() {
+  const jobs = db.query.jobs.findMany();
+}
+
+// ✅ GOOD: loader runs on the server, UI only renders
+export async function loader() {
+  return { jobs: await listJobs() };
+}
+```
+
+Do not put persistence logic in client hooks. Do not expose stack traces or secrets in production responses.

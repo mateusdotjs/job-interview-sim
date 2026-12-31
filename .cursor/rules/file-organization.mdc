@@ -1,0 +1,40 @@
+---
+description: File organization, colocation, and imports
+globs: app/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# File organization
+
+Keep code close to where it is used. Move it up to `app/` only when more than one route needs it.
+
+```text
+# ❌ BAD
+app/components/JobForm.tsx          # used only on /jobs
+app/routes/jobs.tsx                 # loose route, helpers elsewhere
+
+# ✅ GOOD
+app/routes/jobs/route.tsx
+app/routes/jobs/components/JobForm.tsx
+app/routes/jobs/schemas/job-form.ts
+```
+
+## Where things live
+
+| Type | Location |
+|---|---|
+| Page or API | `app/routes/<flat-name>/route.tsx` or `route.ts` |
+| Route-only UI | `app/routes/<flat-name>/components/` |
+| Route schema | `app/routes/<flat-name>/schemas/` |
+| Use case | `app/services/` |
+| Shared UI | `app/components/` |
+| Server-only code | `*.server.ts` file or `.server/` folder |
+
+## Imports
+
+- The `~/` alias points to `app/`.
+- Inside a route folder, prefer relative imports.
+- Do not import a `.server` module from a UI component.
+- Honor `verbatimModuleSyntax`: use `import type` for types.
+
+Do not create `app/routes/api/` expecting it to become `/api/...`. Follow Flat Routes.

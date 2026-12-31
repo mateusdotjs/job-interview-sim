@@ -1,0 +1,47 @@
+---
+description: Full-stack architecture and project layers
+alwaysApply: true
+---
+
+# Architecture
+
+A single full-stack project in React Router Framework Mode, running on Node.js. SSR stays enabled (`react-router.config.ts`).
+
+Do not introduce NestJS, a separate backend, microservices, or distributed infrastructure without a concrete need.
+
+## Layers
+
+```text
+Route (loader / action / UI)
+  → application service
+    → persistence and integrations
+```
+
+- Routes coordinate HTTP, page data, and UI composition.
+- Business rules live in services, not scattered across components or `loader`/`action`.
+- Database access, secrets, and external APIs stay in server modules.
+
+## Stack
+
+| Layer | Technology |
+|---|---|
+| Full stack | React Router Framework Mode |
+| Interface | React + Tailwind CSS; shadcn/ui when product UI work starts |
+| UI state | Zustand only when local state/React Router is not enough |
+| Validation | Zod |
+| ORM / database | Drizzle + PostgreSQL |
+
+Add a dependency only when there is a concrete need. Do not anticipate abstractions, queues, or extra services.
+
+## Organization
+
+```text
+app/
+  root.tsx
+  routes.ts
+  routes/          # Flat Routes
+  services/        # use cases
+  db/              # Drizzle schema and client, once they exist
+```
+
+Code shared by multiple routes moves up to `app/`. Code for a single route stays in that route's folder.

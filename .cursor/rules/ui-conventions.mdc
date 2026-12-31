@@ -1,0 +1,33 @@
+---
+description: UI conventions for React, Tailwind, and state
+globs: app/**/*.{tsx,css}
+alwaysApply: false
+---
+
+# UI
+
+Functional components. Style with Tailwind CSS (`app/app.css`). When product UI is built, use shadcn/ui as the component base.
+
+## State
+
+- Route data: loader, action, fetcher, and URL.
+- Local interaction state: `useState` / `useReducer`.
+- Zustand only for shared client state that does not belong in the URL or React Router.
+
+```tsx
+// ❌ BAD: copy loaderData into global state
+const setJobs = useJobsStore((s) => s.setJobs);
+useEffect(() => setJobs(loaderData.jobs), [loaderData.jobs]);
+
+// ✅ GOOD: render from the loader
+export default function Jobs({ loaderData }: Route.ComponentProps) {
+  return <JobList jobs={loaderData.jobs} />;
+}
+```
+
+## Components
+
+- One component per file once it grows past a simple block.
+- Route components live in the route folder's `components/`.
+- Do not fetch APIs from presentational components; the route or fetcher supplies the data.
+- Pending UI: `navigation.state` or `fetcher.state`, not a loose global spinner.
